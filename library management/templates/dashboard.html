@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Library Management Dashboard</h1>
+        <a href="/logout">Logout</a>
+        <div id="stats" class="stats-container">
+            <div class="stat-card">
+                <h3>Total Books</h3>
+                <p id="stat-total-books">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Active Borrowings</h3>
+                <p id="stat-active-borrowings">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Overdue Borrowings</h3>
+                <p id="stat-overdue-borrowings">0</p>
+            </div>
+        </div>
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('books')">Books</button>
+            <button class="tab-button" onclick="showTab('borrowings')">Borrowings</button>
+        </div>
+        <div id="books-tab" class="tab-content active">
+            <h2>Books</h2>
+
+            <div class="filter-row">
+                <label for="category-filter">Filter by category:</label>
+                <select id="category-filter">
+                    <option value="">All</option>
+                </select>
+            </div>
+
+            <button id="add-book-btn">Add Book</button>
+            <table id="books-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Publisher</th>
+                        <th>Borrowing Fee</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div id="borrowings-tab" class="tab-content">
+            <h2>All Borrowings</h2>
+            <table id="borrowings-table">
+                <thead>
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Book Name</th>
+                        <th>Category</th>
+                        <th>Student ID</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Return Date</th>
+                        <th>Fine</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="book-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Add Book</h2>
+            <form id="book-form">
+                <label for="book-id">Book ID:</label>
+                <input type="number" id="book-id" name="book_id" required>
+                <label for="book-name">Name:</label>
+                <input type="text" id="book-name" name="name" required>
+                <label for="book-publisher">Publisher:</label>
+                <input type="text" id="book-publisher" name="publisher" required>
+                <label for="book-category">Category:</label>
+                <input type="text" id="book-category" name="category" required>
+                <label for="borrow-fee">Borrowing Fee:</label>
+                <input type="number" id="borrow-fee" name="borrow_fee" step="0.01" required>
+                <label for="book-quantity">Quantity:</label>
+                <input type="number" id="book-quantity" name="quantity" required min="1">
+                <button type="submit">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
